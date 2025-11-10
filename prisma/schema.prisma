@@ -28,5 +28,5 @@ model Book {
   description String?
 
   listId Int
-  list List @relation(fields: [listId], references: [id], onDelete: Cascade)
+  list List @relation(fields: [listId], references: [id])
 }
