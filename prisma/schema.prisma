@@ -18,7 +18,7 @@ model List {
   name String
   description String?
 
-  books Book[]
+  books BookToList[]
 }
 
 model Book {
@@ -27,6 +27,15 @@ model Book {
   author String
   description String?
 
-  listId Int
-  list List @relation(fields: [listId], references: [id])
+  lists BookToList[]
+}
+
+model BookToList {
+  book    Book     @relation(fields: [bookId], references: [id])
+  bookId  Int
+  list    List     @relation(fields: [listId], references: [id])
+  listId  Int
+  addedAt DateTime @default(now())
+
+  @@id([bookId, listId])
 }

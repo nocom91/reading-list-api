@@ -27,7 +27,6 @@ interface DbBook {
     name: string;
     author: string;
     description: string | null;
-    listId: number;
 }
 
 async function fetchBooks(page: number): Promise<Book[]> {
@@ -44,16 +43,6 @@ async function fetchBooks(page: number): Promise<Book[]> {
 
 async function main() {
     console.log('🌱 Starting seed...');
-
-    // Create default list
-    const list = await prisma.list.create({
-        data: {
-            name: 'Default list',
-            description: 'A collection of classic books from Project Gutenberg'
-        }
-    });
-
-    console.log(`✅ Created list: ${list.name}`);
 
     // Fetch books from API (10 pages)
     const books: Book[] = [];
@@ -80,8 +69,7 @@ async function main() {
         booksToCreate.push({
             name: book.title,
             author,
-            description,
-            listId: list.id
+            description
         });
     }
 
